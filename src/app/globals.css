@@ -1,0 +1,177 @@
+/* 
+  DESIGN SYSTEM: REFINED TERMINAL
+  Palette: Off-White, Dark Charcoal, Soft Green
+*/
+
+:root {
+  /* DARK THEME (Default) */
+  --bg-color: #1A1A1A;           /* Very Dark Grey, almost Black */
+  --card-bg: #242424;            /* Slightly lighter for cards */
+  --text-primary: #EAEAEA;       /* Off-White for readability */
+  --text-secondary: #A0A0A0;     /* Muted Grey */
+  --color-accent: #8AFF8A;       /* Soft Green for interactive elements */
+  --border-color: #333333;       /* Subtle border */
+  --font-family: 'Courier New', Courier, monospace; /* Monospace enforced */
+  --btn-hover: #8AFF8A;
+  --btn-hover-text: #1A1A1A;
+  --success-color: #8AFF8A;
+  --error-color: #FF8A8A;
+}
+
+/* LIGHT THEME (Professional/Clean) */
+[data-theme='light'] {
+  --bg-color: #F0F0F0;
+  --card-bg: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555555;
+  --color-accent: #2E7D32;       /* Darker Green for contrast on light */
+  --border-color: #D1D1D1;
+  --btn-hover: #2E7D32;
+  --btn-hover-text: #FFFFFF;
+  --success-color: #2E7D32;
+  --error-color: #C62828;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  padding: 20px;
+  padding-top: 80px; /* Space for fixed header */
+  min-height: 100vh;
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--text-secondary);
+}
+
+a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+h1, h2, h3, h4 {
+  font-weight: normal;
+  letter-spacing: -0.5px;
+}
+
+/* UI Components */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.btn {
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    padding: 10px 20px;
+    font-family: var(--font-family);
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--btn-hover);
+    color: var(--btn-hover-text);
+}
+
+.btn:disabled {
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Theme Toggle & Header Styles */
+.site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(26, 26, 26, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+[data-theme='light'] .site-header {
+    background: rgba(240, 240, 240, 0.95);
+}
+
+.header-logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    border: none;
+}
+
+.header-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Matrix Loader */
+canvas.matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Footer DevQuote */
+.dev-quote {
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Markdown Styles Override */
+article h1 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-primary); }
+article h2 { font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--color-accent); border-left: 3px solid var(--color-accent); padding-left: 10px; }
+article p { margin-bottom: 1.2rem; color: var(--text-primary); }
+article ul { margin-bottom: 1.2rem; padding-left: 20px; }
+article img { max-width: 100%; border-radius: 4px; border: 1px solid var(--border-color); }
