@@ -30,7 +30,7 @@ export default function RootLayout({
         <body>
           <ConvexClientProvider>
             <header className="site-header">
-                <Link href="/" className="header-logo">>_ BLOG_PESSOAL_SYSTEM</Link>
+                <Link href="/" className="header-logo">_ BLOG_PESSOAL_SYSTEM</Link>
                 
                 <div className="header-controls">
                     <SignedIn>

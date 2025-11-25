@@ -25,7 +25,7 @@ export default function VibeMatcher() {
     return (
         <div className="card" style={{ border: '1px solid var(--color-accent)' }}>
             <h2 style={{ fontSize: '1.1rem', color: 'var(--color-accent)', marginBottom: '15px' }}>
-                >_ VIBE_MATCHER_AI
+                _ VIBE_MATCHER_AI
             </h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '15px' }}>
                 Tell the AI how you feel, and we'll find the anime for you.

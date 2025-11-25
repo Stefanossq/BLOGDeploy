@@ -18,7 +18,8 @@ export default function WelcomeChatBot() {
         try {
           const result = await generateWelcome({ userName: name });
           setMessage(result.text);
-          setAudioBase64(result.audioData);
+          setAudioBase64(result.audioData ?? null);
+
         } catch (error) { console.error(error); }
       }
     };

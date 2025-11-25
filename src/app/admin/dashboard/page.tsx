@@ -146,7 +146,7 @@ const Dashboard = () => {
 
             {statusMsg && (
                 <div style={{ padding: '10px', background: 'var(--bg-color)', borderLeft: '2px solid var(--color-accent)', fontSize: '0.85rem' }}>
-                    > {statusMsg}
+                     {statusMsg}
                 </div>
             )}
 
